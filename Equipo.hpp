@@ -37,7 +37,7 @@ protected:
         virtual std::string getTipo() const = 0;
         virtual int getDiasPrestamo() const = 0;
         
-        bool estaDisponible();
+        bool estaDisponible() const {return estado == estadoEquipo::Disponible;};
 
     virtual ~Equipo() = default;
 };

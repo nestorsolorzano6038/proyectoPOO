@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 
+// Enumeración para representar el estado del equipo
 enum class estadoEquipo {
     Disponible,
     Prestado,
@@ -8,6 +9,7 @@ enum class estadoEquipo {
     EnMantenimiento,
 };
 
+// Función para convertir el estado del equipo a una cadena legible
 inline std::string estadoEquipoToString(estadoEquipo estado) {
     switch (estado) {
         case estadoEquipo::Disponible:

@@ -1,6 +1,7 @@
 #include <iostream>
 #include "EstadoEquipo.hpp"
 
+
 int main() {
     std::cout << estadoEquipoToString(estadoEquipo::Disponible) << std::endl;
     std::cout << estadoEquipoToString(estadoEquipo::Prestado) << std::endl;

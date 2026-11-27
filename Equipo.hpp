@@ -5,7 +5,7 @@
 class Equipo {
 protected:
     // Atributos
-    int  id;
+    int id;
     std::string nombre;
     std::string marca;
     std::string modelo;

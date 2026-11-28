@@ -13,7 +13,7 @@ protected:
     estadoEquipo estado;
     int idPersonaPrestamo;
 
-    public:
+public:
     // Constructor
     Equipo(const int id,const std::string& nombre, const std::string& marca, const std::string& modelo, const double precio);
      

@@ -15,7 +15,7 @@ int main() {
         std::cout << equipo->getDetalles() << std::endl;
         std::cout << "Tipo: " << equipo->getTipo() << std::endl;
         std::cout << "Dias de prestamo: " << equipo->getDiasPrestamo() << std::endl;
-        std::cout << "Disponible: " << (equipo->estaDisponible() ? "Sí" : "No") << std::endl;
+        std::cout << "Disponible: " << (equipo->estaDisponible() ? "Si" : "No") << std::endl;
         std::cout << "-------------------------" << std::endl;
     }
 

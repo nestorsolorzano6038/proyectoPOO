@@ -3,8 +3,8 @@
 
 class Persona {
     protected:
-        std::string nombre;
         int id;
+        std::string nombre;
         std::string correo;
     public:
         // Constructor

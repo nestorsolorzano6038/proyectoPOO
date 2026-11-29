@@ -25,7 +25,8 @@ int Computadora::getAlmacenamiento() const
 std::string Computadora::getDetalles() const
 {
     std::ostringstream oss;
-    oss << "\nID de computadora: " << id << "\nComputadora: " << nombre << "\nMarca: " << marca << "\nModelo: " << modelo << "\nPrecio: " << std::fixed << std::setprecision(2) << precio << "\nProcesador: " << procesador << "\nRAM: " << ram << "GB\nAlmacenamiento: " << almacenamiento << "GB\n" << estadoEquipoToString(estado) << "\nID No. de prestatario: " << idPersonaPrestamo;
+    oss << "\nID de computadora: " << id << "\nComputadora: " << nombre << "\nMarca: " << marca << "\nModelo: " << modelo << "\nPrecio: " << std::fixed << std::setprecision(2) << precio << "\nProcesador: " << procesador << "\nRAM: " << ram << "GB\nAlmacenamiento: " << almacenamiento << "GB\n"
+        << estadoEquipoToString(estado) << "\nID No. de prestatario: " << idPersonaPrestamo;
     return oss.str();
 }
 std::string Computadora::getTipo() const

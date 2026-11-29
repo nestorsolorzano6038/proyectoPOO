@@ -18,8 +18,6 @@ std::string Persona::getCorreo() const {
 
 // Cuerpo de los metodos virtuales para registrar prestamos y devoluciones
 void Persona::registrarPrestamo() {
-    // Implementación específica para registrar un préstamo
 }
 void Persona::registrarDevolucion() {
-    // Implementación específica para registrar una devolución
 }

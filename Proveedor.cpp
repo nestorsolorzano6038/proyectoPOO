@@ -17,7 +17,7 @@ std::string Proveedor::getDetalles() const {
     return "\nID: " + std::to_string(id) + "\nProveedor: " + nombre + "\nCorreo: " + correo + "\nEmpresa: " + empresa + "\nTelefono: " + telefono;
 }
 std::string Proveedor::getRol() const {
-    return "\nProveedor";
+    return "Proveedor";
 }
 
 // Metodo sobrescrito para permiso

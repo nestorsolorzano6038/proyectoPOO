@@ -1,18 +1,24 @@
 #include "Entrada.hpp"
 #include <string>
 
-Entrada::Entrada(const int id, const std::string &fecha, Persona* responsable, Equipo* equipo)
-    : Movimiento(id, fecha, responsable, equipo){}
+// Constructor con para metros de Entrada
+Entrada::Entrada(const int id, const std::string &fecha, Persona *responsable, Equipo *equipo)
+    : Movimiento(id, fecha, responsable, equipo) {}
 
-std::string Entrada::getTipo() const {
+// Devuelve el tipo de movimiento
+std::string Entrada::getTipo() const
+{
     return "Entrada";
 }
-bool Entrada::ejecutar() {
+
+// Contiene las verificaciones para asegurar el funcionamiento de este movimiento
+bool Entrada::ejecutar()
+{
 
     if (equipo == nullptr || responsable == nullptr)
     {
         mensaje = "Los campos estan vacios";
-       return false;
+        return false;
     }
     if (!responsable->puedeRegistrarEntrada())
     {
@@ -25,8 +31,8 @@ bool Entrada::ejecutar() {
         return false;
     }
 
+    // Despues de pasar las verificaciones se hacen los camdios de estado y se devuelve un mensaje
     equipo->setEstado(estadoEquipo::Disponible);
     mensaje = "Cambio exitoso, equipo disponible";
     return true;
-    
 }

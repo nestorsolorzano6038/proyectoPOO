@@ -2,7 +2,7 @@
 #include <string>
 #include <sstream>
 
-// Constructor con parametros
+// Constructor con para metros
 Movimiento::Movimiento(const int id, const std::string &fecha, Persona *responsable, Equipo *equipo)
     : id(id), fecha(fecha), mensaje(""), responsable(responsable), equipo(equipo) {}
 

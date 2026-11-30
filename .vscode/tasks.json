@@ -7,11 +7,25 @@
             "args": [
                 "-fdiagnostics-color=always",
                 "-g",
-                "${workspaceFolder}/*.cpp",
+                 "${workspaceFolder}/*.cpp",
+                "${workspaceFolder}/Equipos/*.cpp",
+                "${workspaceFolder}/Personas/*.cpp",
+                "${workspaceFolder}/Movimientos/*.cpp",
+                "${workspaceFolder}/Sistema/*.cpp",
+                "${workspaceFolder}/Interfaz/*.cpp",
                 "${workspaceFolder}/imgui/*.cpp",
+
+                "-I${workspaceFolder}",
+                "-I${workspaceFolder}/Equipos",
+                "-I${workspaceFolder}/Personas",
+                "-I${workspaceFolder}/Movimientos",
+                "-I${workspaceFolder}/Sistema",
+                "-I${workspaceFolder}/Interfaz",
                 "-I${workspaceFolder}/imgui",
+
                 "-o",
                 "${workspaceFolder}\\inventario.exe",
+
                 "-ld3d11",
                 "-ld3dcompiler",
                 "-ldwmapi",

@@ -1,8 +1,10 @@
 #include "Inventario.hpp"
 #include <string>
 
+// Constructor vacio solo para deginir la variable de sifuienteIdPersona
 Inventario::Inventario() : siguienteIdPersona(1), siguienteIdEquipo(1), siguienteIdMovimiento(1) {}
 
+// Acceden a cada vector y devuelven sus datos
 const std::vector<Equipo *> &Inventario::getEquipos() const
 {
     return equipos;
@@ -16,6 +18,7 @@ const std::vector<Movimiento *> &Inventario::getHistorial() const
     return historial;
 }
 
+// Modifica el ID que se asignara al siguiente objeto que se cree
 int Inventario::nuevoIdEquipo()
 {
     return siguienteIdEquipo++;
@@ -29,6 +32,7 @@ int Inventario::nuevoIdMovimiento()
     return siguienteIdMovimiento++;
 }
 
+// Verifica que no pasen vectores vacios y posteriormente guarda el objeto en la lista
 void Inventario::agregarEquipo(Equipo *equipo)
 {
     if (equipo == nullptr)
@@ -46,6 +50,7 @@ void Inventario::agregarPersona(Persona *persona)
     personas.push_back(persona);
 }
 
+// Lee cada lista y busca los vectores que se especificquen
 Equipo *Inventario::buscarEquipo(int id) const
 {
     for (Equipo *e : equipos)
@@ -69,6 +74,7 @@ Persona *Inventario::buscarPersona(int id) const
     return nullptr;
 }
 
+// Crea la lista de historial e incluye una verificacion de objetos vacios
 bool Inventario::registrarMovimiento(Movimiento *movimientos)
 {
     if (movimientos == nullptr)
@@ -81,6 +87,7 @@ bool Inventario::registrarMovimiento(Movimiento *movimientos)
     return seEjecuto;
 }
 
+// Destructor de todos los archivos llendo uno por uno y separados por cada tipo de objeto
 Inventario::~Inventario()
 {
     for (Movimiento *m : historial)

@@ -1,4 +1,5 @@
 #include "Menu.hpp"
+#include "Utilidades.hpp"
 
 // El menu es el unico lugar (junto con main) que conoce a TODAS las hijas,
 // porque aqui es donde se crean los objetos con new.
@@ -16,7 +17,6 @@
 
 #include <iostream>
 #include <iomanip>
-#include <ctime>
 
 // =====================================================================
 //  Constructor
@@ -111,15 +111,6 @@ void Menu::pausa() const
 //  Utilidades
 // =====================================================================
 
-// Regresa la fecha de hoy como texto "AAAA-MM-DD"
-std::string Menu::fechaActual() const
-{
-    std::time_t ahora = std::time(nullptr);
-    char texto[11];
-    std::strftime(texto, sizeof(texto), "%Y-%m-%d", std::localtime(&ahora));
-    return texto;
-}
-
 // Pide un id y busca a la persona. Regresa nullptr si no existe.
 Persona *Menu::pedirPersona(const std::string &pregunta) const
 {
@@ -195,7 +186,7 @@ void Menu::ejecutar()
         case 9: reingresarEquipo(); break;
         case 10: darDeBaja(); break;
         case 11: verHistorial(); break;
-        case 12: cargarDatosEjemplo(); break;
+        case 12: opcionDatosEjemplo(); break;
         case 0: std::cout << "Hasta luego.\n"; break;
         }
 
@@ -507,7 +498,7 @@ void Menu::verHistorial() const
 // =====================================================================
 //  12. Datos de ejemplo (para probar o presentar rapido)
 // =====================================================================
-void Menu::cargarDatosEjemplo()
+void Menu::opcionDatosEjemplo()
 {
     if (!inventario.getEquipos().empty() || !inventario.getPersonas().empty())
     {
@@ -515,32 +506,8 @@ void Menu::cargarDatosEjemplo()
             return;
     }
 
-    Persona *admin = new Administrador(inventario.nuevoIdPersona(), "Laura Gomez", "laura.gomez@udg.mx", "Coordinadora");
-    Persona *proveedor = new Proveedor(inventario.nuevoIdPersona(), "Carlos Ruiz", "ventas@techmx.com", "TechMX", "+52 33 1234 5678");
-    inventario.agregarPersona(admin);
-    inventario.agregarPersona(proveedor);
-    Persona *ana = new Estudiante(inventario.nuevoIdPersona(), "Ana Lopez", "ana.lopez@alumnos.udg.mx", "221234567", "Ing. Computacion");
-    Persona *diego = new Estudiante(inventario.nuevoIdPersona(), "Diego Torres", "diego.torres@alumnos.udg.mx", "221765432", "Ing. Informatica");
-    inventario.agregarPersona(ana);
-    inventario.agregarPersona(diego);
-
-    Equipo *equipos[] = {
-        new Computadora(inventario.nuevoIdEquipo(), "Laptop 01", "Lenovo", "ThinkPad E14", 18999.00, "Intel i5", 16, 512),
-        new Computadora(inventario.nuevoIdEquipo(), "Laptop 02", "Dell", "Inspiron 15", 15499.00, "AMD Ryzen 5", 8, 256),
-        new Tablet(inventario.nuevoIdEquipo(), "Tablet 01", "Apple", "iPad 10", 8999.00, 10.9, "iPadOS", true),
-        new Tablet(inventario.nuevoIdEquipo(), "Tablet 02", "Samsung", "Galaxy Tab A9", 4299.00, 11.0, "Android", false),
-        new Accesorio(inventario.nuevoIdEquipo(), "Mouse 01", "Logitech", "M170", 249.00, "Mouse", "USB"),
-        new Accesorio(inventario.nuevoIdEquipo(), "Cargador 01", "Anker", "PowerPort 65W", 699.00, "Cargador", "USB-C")};
-
-    // Cada equipo llega por una Entrada registrada por el proveedor
-    for (Equipo *e : equipos)
-    {
-        inventario.agregarEquipo(e);
-        inventario.registrarMovimiento(new Entrada(inventario.nuevoIdMovimiento(), fechaActual(), proveedor, e));
-    }
-
+    // La funcion compartida esta en Utilidades (tambien la usa la interfaz grafica)
+    cargarDatosEjemplo(inventario);
     std::cout << "[OK] Datos de ejemplo cargados: 4 personas y 6 equipos.\n"
-              << "     Administrador: id " << admin->getId()
-              << " | Proveedor: id " << proveedor->getId()
-              << " | Estudiantes: ids " << ana->getId() << " y " << diego->getId() << "\n";
+              << "     Revisa sus ids con las opciones 3 y 5.\n";
 }

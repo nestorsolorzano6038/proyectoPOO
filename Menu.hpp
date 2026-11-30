@@ -18,7 +18,6 @@ private:
     void pausa() const;
 
     // Utilidades
-    std::string fechaActual() const;
     Persona *pedirPersona(const std::string &pregunta) const;
     Equipo *pedirEquipo(const std::string &pregunta) const;
     void mostrarResultado(bool exito, const Movimiento *movimiento) const;
@@ -35,7 +34,7 @@ private:
     void reingresarEquipo();
     void darDeBaja();
     void verHistorial() const;
-    void cargarDatosEjemplo();
+    void opcionDatosEjemplo();
 
 public:
     Menu(Inventario &inventario);

@@ -8,8 +8,14 @@
                 "-fdiagnostics-color=always",
                 "-g",
                 "${workspaceFolder}/*.cpp",
+                "${workspaceFolder}/imgui/*.cpp",
+                "-I${workspaceFolder}/imgui",
                 "-o",
-                "${workspaceFolder}\\inventario.exe"
+                "${workspaceFolder}\\inventario.exe",
+                "-ld3d11",
+                "-ld3dcompiler",
+                "-ldwmapi",
+                "-lgdi32"
             ],
             "options": {
                 "cwd": "${fileDirname}"

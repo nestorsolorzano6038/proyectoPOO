@@ -20,7 +20,7 @@ std::string fechaActual()
 
 void cargarDatosEjemplo(Inventario &inventario)
 {
-    inventario.agregarPersona(new Administrador(inventario.nuevoIdPersona(), "Nestor Solorzano", "nestor.solorzano@cordinacion.udg.mx", "Coordinador"));
+    inventario.agregarPersona(new Administrador(inventario.nuevoIdPersona(), "Nestor Solorzano", "nestor.solorzano@coordinacion.udg.mx", "Coordinador"));
     Persona *proveedor = new Proveedor(inventario.nuevoIdPersona(), "Axel Epstein", "ventas@techchidamx.com", "TechChidaMX", "+52 33 1234 5678");
     inventario.agregarPersona(proveedor);
     inventario.agregarPersona(new Estudiante(inventario.nuevoIdPersona(), "Jairo Juarez", "jairo.juarez@alumnos.udg.mx", "221234567", "Ing. Informatica"));

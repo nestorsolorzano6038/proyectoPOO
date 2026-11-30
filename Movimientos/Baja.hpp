@@ -3,7 +3,6 @@
 
 class Baja : public Movimiento{
     private:
-
     std::string motivo;
 
     public:
@@ -12,7 +11,7 @@ class Baja : public Movimiento{
 
     // Usados para expresar en el texto el motivo de baja
     std::string getMotivo() const;
-    std::string getDetalles() const;
+    std::string getDetalles() const override;
 
     // Redefinir los metodos virtuales
     std::string getTipo() const override;

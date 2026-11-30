@@ -11,7 +11,7 @@ class Mantenimiento : public Movimiento {
 
     // Usados para expresar en texto el mantenimiento
     std::string getDescripcion() const;
-    std::string getDetalles() const;
+    std::string getDetalles() const override;
 
     // Redefinir los metodos virtuales
     std::string getTipo() const override;

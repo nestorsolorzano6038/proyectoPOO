@@ -17,7 +17,7 @@ std::string Proveedor::getTelefono() const
 // Metodos sobrescritos de la clase base Persona
 std::string Proveedor::getDetalles() const
 {
-    return "\nID: " + std::to_string(id) + "\nProveedor: " + nombre + "\nCorreo: " + correo + "\nEmpresa: " + empresa + "\nTelefono: " + telefono;
+    return "ID: " + std::to_string(id) + "\nProveedor: " + nombre + "\nCorreo: " + correo + "\nEmpresa: " + empresa + "\nTelefono: " + telefono;
 }
 std::string Proveedor::getRol() const
 {

@@ -23,8 +23,9 @@ class Movimiento {
         Equipo* getEquipo() const;
       
         //Metodos virtuales puros
-        virtual bool ejecutar() = 0;
         virtual std::string getTipo() const = 0;
+        virtual bool ejecutar() = 0;
+        
        
         // Declaracion de getDetalles
         virtual std::string getDetalles() const;
